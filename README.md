@@ -9,3 +9,5 @@ Downloads are on the [Releases](https://github.com/pratyushiitbombay/toneshop/re
 paid Apple developer account, so macOS asks you to approve it once: the website explains how.
 
 This repository holds the website only. The demo songs on the page are original tracks made for Toneshop.
+
+Made by [Pratyush](https://pratyushiitbombay.github.io/). More of my projects are on my portfolio.
