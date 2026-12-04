@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://pratyushiitbombay.github.io/toneshop/"><img src="img/icon.png" width="112" alt="Toneshop icon"></a>
+  <a href="https://pratyush-iitb.com/toneshop/"><img src="img/icon.png" width="112" alt="Toneshop icon"></a>
 </p>
 
 <h1 align="center">Toneshop</h1>
@@ -10,7 +10,7 @@ Turn a link or a song file into a ringtone, alarm or remix in a few clicks. A na
 <p align="center">
   <a href="https://github.com/pratyushiitbombay/toneshop/releases/latest/download/Toneshop.dmg"><b>⬇ Download for Mac</b></a>
   &nbsp;·&nbsp;
-  <a href="https://pratyushiitbombay.github.io/toneshop/">Website (try it in your browser)</a>
+  <a href="https://pratyush-iitb.com/toneshop/">Website (try it in your browser)</a>
   &nbsp;·&nbsp;
   <a href="https://github.com/pratyushiitbombay/toneshop/releases">All versions</a>
 </p>
@@ -55,7 +55,7 @@ Toneshop is a free hobby project, so it isn't signed with a paid Apple developer
 
 ## Privacy
 
-No accounts, analytics or tracking. Edits, exports and the vocal remover all run on your Mac. Details on the [website](https://pratyushiitbombay.github.io/toneshop/#privacy).
+No accounts, analytics or tracking. Edits, exports and the vocal remover all run on your Mac. Details on the [website](https://pratyush-iitb.com/toneshop/#privacy).
 
 ## Built on
 
@@ -66,4 +66,4 @@ Only use songs you have the right to use, and follow the terms of the sites you 
 ---
 
 This repository holds the website and the downloads; the app's code is private. The demo songs on the page are original tracks made for Toneshop.
-Made by **[Pratyush](https://pratyushiitbombay.github.io/)**. More of my projects are on my portfolio.
+Made by **[Pratyush](https://pratyush-iitb.com/)**. More of my projects are on my portfolio.
