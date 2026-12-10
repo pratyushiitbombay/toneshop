@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://pratyush-iitb.com/toneshop/"><img src="img/icon.png" width="112" alt="Toneshop icon"></a>
+  <a href="https://toneshop.pratyush-iitb.com/"><img src="img/icon.png" width="112" alt="Toneshop icon"></a>
 </p>
 
 <h1 align="center">Toneshop</h1>
@@ -8,9 +8,9 @@
 Turn a link or a song file into a ringtone, alarm or remix in a few clicks. A native Mac app with no account and no uploads.</p>
 
 <p align="center">
-  <a href="https://github.com/pratyushiitbombay/toneshop/releases/latest/download/Toneshop.dmg"><b>⬇ Download for Mac</b></a>
+  <a href="https://toneshop.pratyush-iitb.com/download"><b>⬇ Download for Mac</b></a>
   &nbsp;·&nbsp;
-  <a href="https://pratyush-iitb.com/toneshop/">Website (try it in your browser)</a>
+  <a href="https://toneshop.pratyush-iitb.com/">Website (try it in your browser)</a>
   &nbsp;·&nbsp;
   <a href="https://github.com/pratyushiitbombay/toneshop/releases">All versions</a>
 </p>
@@ -46,7 +46,7 @@ Turn a link or a song file into a ringtone, alarm or remix in a few clicks. A na
 
 ## Install
 
-1. [Download Toneshop.dmg](https://github.com/pratyushiitbombay/toneshop/releases/latest/download/Toneshop.dmg), open it and drag Toneshop into Applications.
+1. [Download Toneshop.dmg](https://toneshop.pratyush-iitb.com/download), open it and drag Toneshop into Applications.
 2. Double-click Toneshop. macOS says it can't check the app: click **Done**.
 3. Open **System Settings ▸ Privacy & Security** and click **Open Anyway** next to "Toneshop was blocked".
 4. Confirm with your Mac password. Toneshop downloads its audio tools once (a few minutes).
@@ -55,7 +55,7 @@ Toneshop is a free hobby project, so it isn't signed with a paid Apple developer
 
 ## Privacy
 
-No accounts, analytics or tracking. Edits, exports and the vocal remover all run on your Mac. Details on the [website](https://pratyush-iitb.com/toneshop/#privacy).
+No accounts, analytics or tracking in the app. Edits, exports and the vocal remover all run on your Mac. Details on the [website](https://toneshop.pratyush-iitb.com/#privacy).
 
 ## Built on
 

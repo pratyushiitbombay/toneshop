@@ -7,13 +7,15 @@
 <meta name="description" content="Free Mac app that turns a link or a song file into a ringtone, alarm or remix. Try it right on the page. Native, private, no account. For Macs with Apple silicon.">
 <meta property="og:title" content="Toneshop: cut any song into something yours">
 <meta property="og:description" content="Turn a link or a file into a ringtone in a few clicks. Free for Macs with Apple silicon.">
-<meta property="og:image" content="https://pratyush-iitb.com/toneshop/img/02-waveform-editor.jpg">
+<meta property="og:image" content="https://toneshop.pratyush-iitb.com/img/02-waveform-editor.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://pratyush-iitb.com/toneshop/">
-<meta property="og:url" content="https://pratyush-iitb.com/toneshop/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Toneshop", "url": "https://pratyush-iitb.com/toneshop/", "description": "Free Mac app that turns a link or a song file into a ringtone, alarm or remix. Native, private, no account. For Macs with Apple silicon.", "image": "https://pratyush-iitb.com/toneshop/img/02-waveform-editor.jpg", "applicationCategory": "MultimediaApplication", "operatingSystem": "macOS 13 or later (Apple silicon)", "downloadUrl": "https://github.com/pratyushiitbombay/toneshop/releases/latest/download/Toneshop.dmg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "@id": "https://pratyush-iitb.com/#person", "name": "Pratyush Singh", "url": "https://pratyush-iitb.com/"}, "sameAs": ["https://pratyush-iitb.com/projects/toneshop/"]}</script>
+<link rel="canonical" href="https://toneshop.pratyush-iitb.com/">
+<meta property="og:url" content="https://toneshop.pratyush-iitb.com/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Toneshop", "url": "https://toneshop.pratyush-iitb.com/", "description": "Free Mac app that turns a link or a song file into a ringtone, alarm or remix. Native, private, no account. For Macs with Apple silicon.", "image": "https://toneshop.pratyush-iitb.com/img/02-waveform-editor.jpg", "applicationCategory": "MultimediaApplication", "operatingSystem": "macOS 13 or later (Apple silicon)", "downloadUrl": "https://toneshop.pratyush-iitb.com/download", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "@id": "https://pratyush-iitb.com/#person", "name": "Pratyush Singh", "url": "https://pratyush-iitb.com/"}, "sameAs": ["https://pratyush-iitb.com/projects/toneshop/"]}</script>
 <meta name="color-scheme" content="dark light">
+<script>/* The old address (pratyush-iitb.com/toneshop) forwards here; the app's update card links to it. */
+if (location.hostname === "pratyush-iitb.com") location.replace("https://toneshop.pratyush-iitb.com" + location.pathname.replace(/^\/toneshop/, "") + location.search + location.hash);</script>
 <link rel="icon" type="image/png" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -217,7 +219,7 @@ footer a { color: var(--muted) }
     <h1>Cut any song into something <em>yours</em>.</h1>
     <p class="sub">Toneshop turns a link or a song file into a ringtone, alarm or remix in a few clicks. A native Mac app with no account and no uploads.</p>
     <div class="cta">
-      <a class="btn" href="https://github.com/pratyushiitbombay/toneshop/releases/latest/download/Toneshop.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M5 21h14"/></svg>Download for Mac</a>
+      <a class="btn" href="https://toneshop.pratyush-iitb.com/download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M5 21h14"/></svg>Download for Mac</a>
       <div class="facts"><span>Free</span><span>Version <span id="ver">1.0.0</span></span><span>Apple silicon</span><span>macOS 13 or later</span></div>
     </div>
   </div>
@@ -292,7 +294,7 @@ footer a { color: var(--muted) }
   <div class="install">
     <div>
       <ol class="steps">
-        <li><div><strong>Download and install</strong><a href="https://github.com/pratyushiitbombay/toneshop/releases/latest/download/Toneshop.dmg">Download Toneshop.dmg</a>, open it and drag Toneshop into your Applications folder.</div></li>
+        <li><div><strong>Download and install</strong><a href="https://toneshop.pratyush-iitb.com/download">Download Toneshop.dmg</a>, open it and drag Toneshop into your Applications folder.</div></li>
         <li><div><strong>Open it once</strong>Double-click Toneshop. macOS says it can't check the app. Click <span class="ui">Done</span>, not Move to Trash.</div></li>
         <li><div><strong>Allow it in System Settings</strong>Open <span class="ui">System Settings ▸ Privacy &amp; Security</span>, scroll down to "Toneshop was blocked to protect your Mac" and click <span class="ui">Open Anyway</span>.</div></li>
         <li><div><strong>Confirm</strong>Click <span class="ui">Open Anyway</span> again and enter your Mac password. Toneshop opens and downloads its audio tools once (a few minutes).</div></li>
@@ -318,7 +320,8 @@ footer a { color: var(--muted) }
       <div class="kicker">Privacy</div>
       <h2 style="margin-bottom:24px">Your songs stay on your Mac</h2>
       <ul class="plain">
-        <li>No accounts, analytics or tracking. Edits, exports and the vocal remover all run on your Mac.</li>
+        <li>No accounts, analytics or tracking in the app. Edits, exports and the vocal remover all run on your Mac.</li>
+        <li>This website counts visits and downloads: no cookies, no IP addresses kept, just daily totals.</li>
         <li><b>Links you paste</b> are opened from that site to get the audio. A typed song name is searched on YouTube.</li>
         <li><b>First launch:</b> the audio tools come from their official sources (FFmpeg builds, yt-dlp and Deno on GitHub).</li>
         <li><b>Vocal remover</b>, only if you use it: a one-time 67 MB model download from GitHub.</li>
@@ -370,7 +373,7 @@ footer a { color: var(--muted) }
 </footer></div>
 
 <div class="dock" id="dock"><img src="img/icon.png" alt="" width="30" height="30"><span><b>Toneshop</b> · free for Apple silicon Macs</span>
-  <a class="btn" href="https://github.com/pratyushiitbombay/toneshop/releases/latest/download/Toneshop.dmg">Download</a></div>
+  <a class="btn" href="https://toneshop.pratyush-iitb.com/download">Download</a></div>
 
 <script>
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
