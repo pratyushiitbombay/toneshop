@@ -106,6 +106,26 @@ nav a:hover { color: var(--ink) }
 .readout { margin-left: auto; color: var(--muted) }
 .readout b { color: var(--ink); font-weight: 500 }
 .vibes { display: grid; gap: 10px }
+/* Your own song: played only in the visitor's browser, never uploaded */
+.chip.own { display: inline-flex; align-items: center; gap: 6px; border-style: dashed; max-width: 100% }
+.chip.own[aria-pressed="true"] { border-style: solid }
+.chip.own svg { width: 14px; height: 14px; flex: none }
+.chip.own span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 22ch }
+#ownList { display: contents }
+.chip.own[hidden] { display: none }
+.chip.own-song { display: inline-flex; align-items: center; padding: 0; max-width: 100% }
+.own-song button { background: none; border: 0; color: inherit; font: inherit }
+.own-song .pick { padding: 7px 4px 7px 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 20ch }
+.own-song .x { padding: 7px 12px 7px 6px; color: var(--muted); display: grid; place-items: center }
+.own-song .x:hover { color: var(--ink) }
+.own-song .x svg { width: 13px; height: 13px }
+.studio { position: relative }
+.studio .drop { position: absolute; inset: 0; border-radius: inherit; display: grid; place-items: center; z-index: 3;
+  background: color-mix(in srgb, var(--surface) 88%, transparent); border: 2px dashed var(--accent);
+  font: 600 22px var(--f-display); color: var(--ink); opacity: 0; pointer-events: none; transition: opacity .15s }
+.studio.dropping .drop { opacity: 1 }
+.own-note { font-size: 14px; color: var(--muted); margin: 0 }
+.own-note a { color: var(--accent) }
 .vibes .lbl { font-size: 13px; color: var(--faint); font-family: var(--f-mono); letter-spacing: .06em; text-transform: uppercase }
 
 
@@ -122,7 +142,7 @@ nav a:hover { color: var(--ink) }
 .shot { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface) }
 /* scroll-driven: the section is tall, the inner part sticks, and scroll position picks the tab */
 .tabs-wrap { position: relative; height: calc(var(--n, 8) * 48vh + 80vh) }
-.tabs-sticky { position: sticky; top: calc(20px + env(safe-area-inset-top, 0px)); display: grid; gap: 22px }
+.tabs-sticky { position: sticky; top: calc(20px + env(safe-area-inset-top, 0px)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px }
 .tab-prog { height: 3px; background: var(--line); border-radius: 2px; overflow: hidden }
 .tab-prog span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .1s linear }
 .tab-body .shot { max-width: calc(64vh * 1.487); justify-self: end; width: 100% }
@@ -152,6 +172,7 @@ ol.steps li::before { content: counter(s); width: 34px; height: 34px; border-rad
 ol.steps strong { display: block; font-weight: 600; color: var(--ink) }
 ol.steps li > div { min-width: 0; color: var(--muted) }
 .ui { font-weight: 600; color: var(--ink); white-space: nowrap }
+@media (max-width: 600px) { .ui { white-space: normal } }
 .why { margin-top: 28px; padding: 16px 18px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); font-size: 15px }
 .why b { color: var(--ink) }
 .dialog { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px 24px 20px; text-align: center;
@@ -186,6 +207,7 @@ dl.req dd { margin: 0 }
 .credits { columns: 2 280px; column-gap: 40px; color: var(--muted); font-size: 15px }
 .credits p { break-inside: avoid; margin-bottom: 14px }
 .credits b { color: var(--ink); font-weight: 600 }
+.credits a { color: var(--accent) }
 footer { border-top: 1px solid var(--line); padding-block: 32px 110px; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; color: var(--faint); font-size: 14px }
 footer a { color: var(--muted) }
 
@@ -225,12 +247,16 @@ footer a { color: var(--muted) }
   </div>
 
   <div class="studio" id="studio">
+    <div class="drop" aria-hidden="true">Drop up to 5 songs to try them</div>
     <div class="desk">
       <div class="desk-head">
         <h3>Try it here</h3>
         <div class="chips" id="songs">
-          <button class="chip" aria-pressed="true" data-src="audio/golden-hour.mp3">Golden Hour</button>
-          <button class="chip" aria-pressed="false" data-src="audio/night-drive.mp3">Night Drive</button>
+          <button class="chip" aria-pressed="true" data-src="audio/code-monkey.mp3">Code Monkey</button>
+          <button class="chip" aria-pressed="false" data-src="audio/monkeys-spinning-monkeys.mp3">Monkeys Spinning Monkeys</button>
+          <span id="ownList"></span>
+          <button class="chip own" id="ownBtn" title="Up to 5, stays on your device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Your song</span></button>
+          <input type="file" id="ownFile" accept="audio/*,video/mp4,video/quicktime,.mp3,.m4a,.wav,.flac,.aac,.ogg,.aiff" multiple hidden>
         </div>
       </div>
       <div class="wavebox">
@@ -243,6 +269,8 @@ footer a { color: var(--muted) }
         <button class="tool" id="best">✨ Best part</button>
         <span class="readout mono" id="readout"><b>0:00 – 0:30</b> · 30 s</span>
       </div>
+      <p class="own-note" id="demoNote">Demo songs: <a href="https://www.jonathancoulton.com/">“Code Monkey” by Jonathan Coulton</a> (<a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a>) and “Monkeys Spinning Monkeys” by Kevin MacLeod (<a href="https://incompetech.com/">incompetech.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The vibes change how they sound as you listen.</p>
+      <p class="own-note" id="ownNote" hidden>Your song plays only in this browser. Nothing is uploaded. Like it? <a href="https://toneshop.pratyush-iitb.com/download">Get Toneshop</a> to save it as a ringtone.</p>
       <div class="vibes">
         <div class="lbl">Vibe</div>
         <div class="chips" id="vibes">
@@ -349,6 +377,7 @@ footer a { color: var(--muted) }
     <p><b>yt-dlp</b> gets the audio from the links you paste, with <b>Deno</b> to help it read YouTube.</p>
     <p><b>ONNX Runtime</b> (© Microsoft, MIT licence) runs the vocal remover on your Mac.</p>
     <p><b>UVR MDX-Net</b> (Ultimate Vocal Remover project) is the model that tells singing from music.</p>
+    <p><b>Demo songs:</b> “Code Monkey” by <a href="https://www.jonathancoulton.com/">Jonathan Coulton</a>, under <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a>, and “Monkeys Spinning Monkeys” by Kevin MacLeod (<a href="https://incompetech.com/">incompetech.com</a>), under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Both play as they are; the vibes you pick change them in your browser.</p>
     <p>Each tool keeps its own licence. The licence texts are included with the app, under About Toneshop.</p>
     <p>Toneshop is free and provided as is, without warranty. Only use songs you have the right to use, and follow the terms of the sites you get them from.</p>
   </div>
@@ -383,17 +412,18 @@ const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(
 
 // ---------------- audio studio
 const S = { ctx: null, buf: null, peaks: null, dur: 75, a: 0, b: 30, vibe: "orig", src: null, nodes: [], t0: 0, rate: 1,
-  playing: false, ringing: false, loadId: 0, platform: "ios", hintGone: false, song: "Golden Hour" };
+  playing: false, ringing: false, loadId: 0, platform: "ios", hintGone: false, song: "Code Monkey" };
 const ctx = () => S.ctx || (S.ctx = new (window.AudioContext || window.webkitAudioContext)());
 
-async function loadSong(src, name) {
+async function loadSong(src, name, file) {
   const id = ++S.loadId; stopAll(); S.song = name; S.buf = null; S.peaks = null; draw(); updFile();
   try {
-    const ab = await (await fetch(src)).arrayBuffer();
+    const ab = file ? await file.arrayBuffer() : await (await fetch(src)).arrayBuffer();
     const buf = await ctx().decodeAudioData(ab);
-    if (id !== S.loadId) return;
+    if (id !== S.loadId) return null;
     S.buf = buf; S.dur = buf.duration; computePeaks(); bestPart(false); draw();
-  } catch (e) { console.warn("audio", e); }
+    return true;
+  } catch (e) { console.warn("audio", e); return id === S.loadId ? false : null; }
 }
 function computePeaks() {
   const ch = S.buf.getChannelData(0), N = 600, step = Math.floor(ch.length / N);
@@ -532,9 +562,55 @@ $$("#vibes .chip").forEach((b) => b.onclick = () => {
   $$("#vibes .chip").forEach((x) => x.setAttribute("aria-pressed", x === b)); S.vibe = b.dataset.v;
   start();
 });
-$$("#songs .chip").forEach((b) => b.onclick = () => {
-  $$("#songs .chip").forEach((x) => x.setAttribute("aria-pressed", x === b)); loadSong(b.dataset.src, b.textContent);
-});
+// Songs: the demos plus up to 5 of the visitor's own files (decoded here, never uploaded).
+const MAX_OWN = 5, own = []; let nextId = 1, cur = $("#songs .chip[data-src]"), lastDemo = cur;
+const esc = (t) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+function render() {
+  $("#ownList").innerHTML = own.map((o) => `<span class="chip own-song" aria-pressed="${cur === o.id}" data-id="${o.id}"><button class="pick" title="${esc(o.name)}">${esc(o.name)}</button><button class="x" title="Remove" aria-label="Remove ${esc(o.name)}">${X}</button></span>`).join("");
+  $$("#songs .chip[data-src]").forEach((b) => b.setAttribute("aria-pressed", cur === b));
+  $("#ownBtn").hidden = own.length >= MAX_OWN;
+  $("#ownNote").hidden = typeof cur !== "number";
+  $("#demoNote").hidden = typeof cur === "number";
+}
+function showDemo(b) { cur = lastDemo = b; render(); loadSong(b.dataset.src, b.textContent); }
+$$("#songs .chip[data-src]").forEach((b) => b.onclick = () => showDemo(b));
+// Messages fade by themselves after a few seconds (the first "drag across" tip stays until used).
+let sayTimer; function say(text, stay) { const h = $("#hint"); h.textContent = text; h.style.opacity = 1; S.hintGone = false; clearTimeout(sayTimer); if (!stay) sayTimer = setTimeout(() => { S.hintGone = false; hideHint(); }, 3500); }
+async function pickOwn(id) {
+  const o = own.find((x) => x.id === id); if (!o) return;
+  cur = id; render(); say("Opening your song…", true);
+  const ok = await loadSong(null, o.name, o.file);
+  if (ok) return hideHint();
+  if (ok === false) { own.splice(own.indexOf(o), 1); showDemo(lastDemo); say("Couldn't open that file. Try an MP3, M4A or WAV"); }
+}
+function removeOwn(id) {
+  const i = own.findIndex((x) => x.id === id); if (i < 0) return;
+  own.splice(i, 1);
+  if (cur === id) showDemo(lastDemo); else render();
+}
+function addOwn(files) {
+  files = [...files]; if (!files.length) return;
+  const room = MAX_OWN - own.length;
+  const fit = files.filter((f) => f.size <= 300e6).slice(0, room);
+  if (!fit.length) return say(room ? "That file is too big to try here" : "You can try up to 5 songs. Remove one first");
+  for (const f of fit) own.push({ id: nextId++, file: f, name: f.name.replace(/\.[^.]+$/, "") });
+  pickOwn(own[own.length - fit.length].id);
+  if (files.length > fit.length) setTimeout(() => say(files.length > room ? "Added the first " + fit.length + ": up to 5 songs at a time" : "Skipped a file that is too big"), 1200);
+}
+$("#ownList").onclick = (e) => {
+  const chip = e.target.closest(".own-song"); if (!chip) return;
+  const id = +chip.dataset.id;
+  if (e.target.closest(".x")) removeOwn(id); else if (cur !== id) pickOwn(id);
+};
+$("#ownBtn").onclick = () => $("#ownFile").click();
+$("#ownFile").onchange = (e) => { addOwn(e.target.files); e.target.value = ""; };
+const studio = $("#studio"); let dragDepth = 0;
+const hasFiles = (e) => [...e.dataTransfer.types].includes("Files");
+studio.addEventListener("dragenter", (e) => { if (hasFiles(e)) { e.preventDefault(); dragDepth++; studio.classList.add("dropping"); } });
+studio.addEventListener("dragover", (e) => { if (hasFiles(e)) e.preventDefault(); });
+studio.addEventListener("dragleave", () => { if (--dragDepth <= 0) { dragDepth = 0; studio.classList.remove("dropping"); } });
+studio.addEventListener("drop", (e) => { e.preventDefault(); dragDepth = 0; studio.classList.remove("dropping"); addOwn(e.dataTransfer.files); });
 
 
 // ---------------- tour: scrolling moves through the tabs
@@ -644,7 +720,7 @@ addEventListener("resize", draw);
 matchMedia("(prefers-color-scheme: light)").addEventListener("change", draw);
 new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 requestAnimationFrame(draw); onTourScroll();
-loadSong("audio/golden-hour.mp3", "Golden Hour");
+loadSong("audio/code-monkey.mp3", "Code Monkey");
 // Newest version number from GitHub (the page still reads right if this can't load).
 fetch("https://api.github.com/repos/pratyushiitbombay/toneshop/releases/latest")
   .then((r) => (r.ok ? r.json() : null)).then((j) => {

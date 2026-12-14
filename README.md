@@ -65,5 +65,5 @@ Only use songs you have the right to use, and follow the terms of the sites you 
 
 ---
 
-This repository holds the website and the downloads; the app's code is private. The demo songs on the page are original tracks made for Toneshop.
+This repository holds the website and the downloads; the app's code is private. The demo songs are "Code Monkey" by Jonathan Coulton (CC BY-NC 3.0, jonathancoulton.com) and "Monkeys Spinning Monkeys" by Kevin MacLeod (incompetech.com, CC BY 4.0).
 Made by **[Pratyush](https://pratyush-iitb.com/)**. More of my projects are on my portfolio.
