@@ -59,7 +59,7 @@ No accounts, analytics or tracking in the app. Edits, exports and the vocal remo
 
 ## Built on
 
-[FFmpeg](https://ffmpeg.org/), [yt-dlp](https://github.com/yt-dlp/yt-dlp) with [Deno](https://deno.com/), [ONNX Runtime](https://onnxruntime.ai/) and the UVR MDX-Net model. Each keeps its own licence; the texts are included with the app.
+[FFmpeg](https://ffmpeg.org/), [yt-dlp](https://github.com/yt-dlp/yt-dlp) with [Deno](https://deno.com/), and the UVR MDX-Net model ([Core ML version by Gyoom](https://huggingface.co/gyoom/UVR-MDX-CoreML), MIT licence), run with Apple's Core ML. Each keeps its own licence; the texts are included with the app.
 
 Only use songs you have the right to use, and follow the terms of the sites you get them from.
 
