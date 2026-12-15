@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Credits · Toneshop</title>
+<meta name="description" content="The open-source tools and music behind Toneshop.">
+<link rel="canonical" href="https://toneshop.pratyush-iitb.com/credits.html">
+<meta property="og:site_name" content="Toneshop">
+<meta property="og:title" content="Credits · Toneshop">
+<meta property="og:description" content="The open-source tools and music behind Toneshop, the free ringtone maker for Mac.">
+<meta property="og:image" content="https://toneshop.pratyush-iitb.com/img/share.jpg">
+<meta property="og:url" content="https://toneshop.pratyush-iitb.com/credits.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#ffd84a">
+<script>/* The old address (pratyush-iitb.com/toneshop) forwards here; the app's update card links to it. */
+if (location.hostname === "pratyush-iitb.com") location.replace("https://toneshop.pratyush-iitb.com" + location.pathname.replace(/^\/toneshop/, "") + location.search + location.hash);</script>
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&display=swap">
+<style>
+/* Same "Pop" look as index.html, only what this page needs. */
+:root { --bg:#ffd84a; --card:#fff; --ink:#111; --muted:#3d3a33; --pink:#ff4f8b; --mint:#7cf0c5; --sky:#9ad7ff; --lilac:#cbb8ff;
+  --b:2.5px solid var(--ink); --f:"Bricolage Grotesque", -apple-system, system-ui, sans-serif; color-scheme: light }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 400 18px/1.5 var(--f); margin: 0;
+  padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px));
+  background-image: radial-gradient(rgba(17,17,17,.09) 1.2px, transparent 1.3px); background-size: 22px 22px }
+.wrap { max-width: 1000px; margin: 0 auto }
+a { color: inherit; font-weight: 700 }
+a:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 8px }
+header.top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0 }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 21px; text-decoration: none; letter-spacing: -.02em }
+.brand img { width: 36px; height: 36px; border: var(--b); border-radius: 10px }
+.back { text-decoration: none; border: var(--b); background: var(--card); border-radius: 12px; padding: 8px 16px; box-shadow: 4px 4px 0 var(--ink) }
+.tag { display: inline-block; font-weight: 800; font-size: 15px; border: var(--b); border-radius: 999px; padding: 6px 14px; background: var(--card);
+  box-shadow: 3px 3px 0 var(--ink); margin: 50px 0 18px; transform: rotate(-2deg) }
+h1 { margin: 0 0 14px; font-size: clamp(44px, 7vw, 80px); line-height: .95; letter-spacing: -.045em; font-weight: 800 }
+.lead { font-size: 20px; font-weight: 500; margin: 0 0 40px }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px }
+.card { background: var(--card); border: var(--b); border-radius: 20px; padding: 22px 24px; box-shadow: 6px 6px 0 var(--ink) }
+.card:nth-child(4n+2) { background: var(--mint) } .card:nth-child(4n+3) { background: var(--sky) } .card:nth-child(4n) { background: var(--lilac) }
+.card b { display: block; font-size: 24px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 4px }
+.card p { margin: 0; font-weight: 500; font-size: 17px }
+.card.wide { grid-column: 1 / -1; background: var(--card) }
+.small { font-size: 15px; font-weight: 500; margin: 34px 0 0; max-width: 760px }
+footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 50px 0 40px; font-weight: 500; font-size: 15px }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="img/icon.png" alt="" width="36" height="36">Toneshop</a>
+    <a class="back" href="./">← Back to Toneshop</a>
+  </header>
+  <span class="tag">Credits</span>
+  <h1>Built on great open-source work</h1>
+  <p class="lead">Toneshop stands on these tools and songs. Thank you.</p>
+  <div class="grid">
+    <div class="card"><b>FFmpeg</b><p>Does all the audio work: decoding, effects and every export format.</p></div>
+    <div class="card"><b>yt-dlp + Deno</b><p>yt-dlp gets the audio from the links you paste. Deno helps it read YouTube.</p></div>
+    <div class="card"><b>UVR MDX-Net</b><p>The Ultimate Vocal Remover model that tells singing from music.</p></div>
+    <div class="card"><b>Core ML</b><p>Runs the vocal remover on your Mac, using a Core ML version of the model by Gyoom (MIT licence).</p></div>
+    <div class="card wide"><b>Demo songs</b><p>“Code Monkey” by <a href="https://www.jonathancoulton.com/">Jonathan Coulton</a>, under <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a>, and “Monkeys Spinning Monkeys” by Kevin MacLeod (<a href="https://incompetech.com/">incompetech.com</a>), under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Both play as they are; the vibes you pick change them in your browser.</p></div>
+  </div>
+  <p class="small">Each tool keeps its own licence. The licence texts are included with the app, under About Toneshop.<br>
+  Toneshop is free and provided as is, without warranty. Only use songs you have the right to use, and follow the terms of the sites you get them from.</p>
+  <footer>
+    <span>© 2026 <a href="https://pratyush-iitb.com/">Pratyush</a> · Toneshop is free and provided as is</span>
+    <span><a href="./">Home</a> · <a href="https://github.com/pratyushiitbombay/toneshop/releases">All versions and release notes</a></span>
+  </footer>
+</div>
+</body>
+</html>

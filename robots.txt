@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://toneshop.pratyush-iitb.com/sitemap.xml
