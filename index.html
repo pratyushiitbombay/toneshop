@@ -662,15 +662,17 @@ studio.addEventListener("drop", (e) => { e.preventDefault(); dragDepth = 0; stud
 
 // ---------------- tour: scrolling moves through the tabs
 const TOUR = [
-  ["Add a song", "01-add-a-song", "Start with any song", "Paste a link, type a song name, or drop a file."],
+  ["Add a song", "12-copied-link", "Start with any song", "Paste a link, type a song name, or drop a file. Copied a link? One click."],
   ["Pick the part", "02-waveform-editor", "Find the perfect part", "Drag across the wave. ✨ Best part jumps to the chorus."],
   ["Vibes", "03-sound-vibes", "One-click vibes", "Nightcore, Slowed + reverb, Lo-fi and 25 more."],
   ["Fine-tune", "04-fine-tune", "Make it sound like a place", "A concert hall, a cathedral, or the party next door."],
   ["Vocal remover", "05-vocal-remover", "Karaoke in one click", "Keep the singing, remove it, or keep only the vocals."],
   ["Save", "09-save-as", "Name it and save", "iPhone or Android ringtone, MP3, M4A or WAV."],
+  ["Alert sounds", "11-alert-sound", "Texts and alarms too", "Pick 1 to 5 seconds for a text tone or alarm."],
   ["Send to phone", "10-send-to-phone", "Scan, tap, done", "A QR code puts it on your phone over your Wi-Fi."],
   ["Library", "07-exports-library", "Every ringtone, organised", "Exports tag themselves. Search, rename, play again."],
   ["iPhone guide", "08-iphone-guide", "On your iPhone in a minute", "Plug it in and the guide shows you where to drop it."],
+  ["Light or dark", "03-sound-vibes-light", "Light or dark", "Follows your Mac, or pick one in View › Appearance."],
 ];
 const tw = $(".tabs-wrap"), sticky = $(".tabs-sticky"); let tabNow = -1;
 tw.style.setProperty("--n", TOUR.length);
