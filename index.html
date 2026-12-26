@@ -16,7 +16,7 @@
 <meta name="twitter:image" content="https://toneshop.pratyush-iitb.com/img/share.jpg">
 <link rel="canonical" href="https://toneshop.pratyush-iitb.com/">
 <meta property="og:url" content="https://toneshop.pratyush-iitb.com/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Toneshop", "url": "https://toneshop.pratyush-iitb.com/", "description": "Make a ringtone from any song on your Mac. Paste a link or drop a file, pick the best part, and send it to your iPhone or Android phone. Free, no account.", "image": "https://toneshop.pratyush-iitb.com/img/share.jpg", "applicationCategory": "MultimediaApplication", "operatingSystem": "macOS 13 or later (Apple silicon)", "downloadUrl": "https://toneshop.pratyush-iitb.com/download", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "@id": "https://pratyush-iitb.com/#person", "name": "Pratyush Singh", "url": "https://pratyush-iitb.com/"}, "sameAs": ["https://pratyush-iitb.com/projects/toneshop/"], "applicationSubCategory": "Ringtone maker", "screenshot": ["https://toneshop.pratyush-iitb.com/img/02-waveform-editor.jpg", "https://toneshop.pratyush-iitb.com/img/03-sound-vibes.jpg", "https://toneshop.pratyush-iitb.com/img/05-vocal-remover.jpg", "https://toneshop.pratyush-iitb.com/img/10-send-to-phone.jpg"], "featureList": ["Make ringtones from a link or a song file", "Finds the best part of a song", "Nightcore, slowed + reverb, lo-fi, 8D and more", "Vocal remover (karaoke) on your Mac", "iPhone ringtone (.m4r) and Android ringtone", "Send to your phone with a QR code"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Toneshop", "url": "https://toneshop.pratyush-iitb.com/", "description": "Make a ringtone from any song on your Mac. Paste a link or drop a file, pick the best part, and send it to your iPhone or Android phone. Free, no account.", "image": "https://toneshop.pratyush-iitb.com/img/share.jpg", "applicationCategory": "MultimediaApplication", "operatingSystem": "macOS 13 or later (Apple silicon), Android 10 or later", "downloadUrl": "https://toneshop.pratyush-iitb.com/download", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "@id": "https://pratyush-iitb.com/#person", "name": "Pratyush Singh", "url": "https://pratyush-iitb.com/"}, "sameAs": ["https://pratyush-iitb.com/projects/toneshop/"], "applicationSubCategory": "Ringtone maker", "screenshot": ["https://toneshop.pratyush-iitb.com/img/02-waveform-editor.jpg", "https://toneshop.pratyush-iitb.com/img/03-sound-vibes.jpg", "https://toneshop.pratyush-iitb.com/img/05-vocal-remover.jpg", "https://toneshop.pratyush-iitb.com/img/10-send-to-phone.jpg"], "featureList": ["Make ringtones from a link or a song file", "Finds the best part of a song", "Nightcore, slowed + reverb, lo-fi, 8D and more", "Vocal remover (karaoke) on your Mac", "iPhone ringtone (.m4r) and Android ringtone", "Send to your phone with a QR code"]}</script>
 <meta name="color-scheme" content="light"><meta name="theme-color" content="#ffd84a">
 <script>/* The old address (pratyush-iitb.com/toneshop) forwards here; the app's update card links to it. */
 if (location.hostname === "pratyush-iitb.com") location.replace("https://toneshop.pratyush-iitb.com" + location.pathname.replace(/^\/toneshop/, "") + location.search + location.hash);</script>
@@ -204,6 +204,25 @@ h1 .hl { display: inline-block; background: var(--card); border: 3px solid var(-
 .dialog .btns { display: grid; gap: 8px } .dialog .btns span { padding: 6px; border-radius: 7px; background: #fff; font-size: 13px; box-shadow: 0 1px 2px rgba(0,0,0,.2) }
 .dialog .btns .hi { background: #0a84ff; color: #fff }
 .dialog-cap { text-align: center; margin-top: 16px; font-weight: 700 }
+.facts > a { font-size: 14px; font-weight: 800; border: 2px solid var(--ink); border-radius: 999px; padding: 4px 12px; background: var(--ink); color: var(--bg); text-decoration: none }
+.facts > a:hover { background: var(--pink); color: #fff }
+
+/* android */
+#android .sec-head { margin-bottom: 28px }
+.adl { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 22px }
+.adl .facts { margin-top: 0 }
+.droid { background: #f3edf7; color: #1d1b20; border-radius: 28px; padding: 24px 24px 18px; box-shadow: 10px 10px 0 var(--ink); border: 3px solid var(--ink);
+  font-family: Roboto, system-ui, sans-serif; max-width: 330px; margin: 10px auto 0; transform: rotate(-2deg) }
+.droid .ic { width: 28px; height: 28px; margin: 0 auto 14px; display: block; color: #65558f }
+.droid b { display: block; font-size: 17px; font-weight: 500; text-align: center; margin-bottom: 12px }
+.droid p { font-size: 13.5px; line-height: 1.45; color: #49454f; margin: 0 0 18px }
+.droid .btns { display: flex; justify-content: flex-end; gap: 22px; font-size: 14px; font-weight: 600; color: #65558f }
+.droid .btns .hi { background: #65558f; color: #fff; border-radius: 999px; padding: 4px 14px; margin: -4px -6px }
+.scan { display: flex; gap: 16px; align-items: center; margin: 34px auto 0; max-width: 330px; background: var(--card); border: var(--b); border-radius: 18px; padding: 14px;
+  box-shadow: 5px 5px 0 var(--ink); font-size: 15px; font-weight: 600; line-height: 1.4 }
+.scan img { width: 104px; height: 104px; flex: none; border: 2px solid var(--ink); border-radius: 10px; image-rendering: pixelated }
+.scan b { display: block; font-size: 17px; font-weight: 800 }
+.is-android .scan { display: none }
 
 /* privacy + needs */
 .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 26px }
@@ -267,7 +286,7 @@ footer a { font-weight: 700 }
 <div class="wrap" id="top">
   <header class="top">
     <a class="brand" href="#top"><img src="img/icon.png" alt="" width="36" height="36">Toneshop</a>
-    <nav><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">Questions</a>
+    <nav><a href="#features">Features</a><a href="#install">Install</a><a href="#android">Android</a><a href="#faq">Questions</a>
       <a class="btn" href="https://toneshop.pratyush-iitb.com/download">Download</a></nav>
   </header>
 
@@ -286,7 +305,7 @@ footer a { font-weight: 700 }
       <a class="btn" href="https://toneshop.pratyush-iitb.com/download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M5 21h14"/></svg>Download for Mac</a>
       <a class="btn white" href="#studio">Try it here ↓</a>
     </div>
-    <div class="facts"><span>Free</span><span>macOS 13 or later</span></div>
+    <div class="facts"><span>Free</span><span>macOS 13 or later</span><a href="#android">Also on Android →</a></div>
   </div>
 
   <div class="studio" id="studio">
@@ -391,6 +410,40 @@ footer a { font-weight: 700 }
   </div>
 </div></section>
 
+<section id="android"><div class="wrap">
+  <div class="sec-head">
+    <span class="tag">Android</span>
+    <h2>Now on your phone too</h2>
+    <p>Make a ringtone and set it, right on Android. No Mac needed.</p>
+  </div>
+  <div class="install">
+    <div>
+      <div class="adl">
+        <a class="btn" href="https://toneshop.pratyush-iitb.com/android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M5 21h14"/></svg>Download for Android</a>
+        <div class="facts"><span>Free</span><span>Android 10 or later</span></div>
+      </div>
+      <ol class="steps">
+        <li><div><strong>Download</strong>Tap <span class="ui">Download for Android</span>. If your browser warns about the file, tap <span class="ui">Download anyway</span>.</div></li>
+        <li><div><strong>Open it</strong>Tap the downloaded file. The first time, Android stops you: tap <span class="ui">Settings</span>, turn on <span class="ui">Allow from this source</span>, go back and tap the file again.</div></li>
+        <li><div><strong>Install</strong>Tap <span class="ui">Install</span>. If Play Protect asks, tap <span class="ui">Scan app</span>: it says the app looks safe, then tap <span class="ui">Install</span>.</div></li>
+        <li><div><strong>That's it</strong>Toneshop tells you when there's a new version and updates itself.</div></li>
+      </ol>
+      <div class="why"><b>Why not the Play Store?</b> Google doesn't allow apps that get songs from YouTube. The app's code is <a href="https://github.com/pratyushiitbombay/toneshop-android">public on GitHub</a>.</div>
+    </div>
+    <div>
+      <div class="droid" aria-label="Example of the Android message">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M5 21h14"/></svg>
+        <b>Chrome</b>
+        <p>For your security, your phone currently isn't allowed to install unknown apps from this source. You can change this in Settings.</p>
+        <div class="btns"><span>Cancel</span><span class="hi">Settings</span></div>
+      </div>
+      <p class="dialog-cap">☝️ What you'll see in step 2</p>
+      <div class="scan"><img src="img/android-qr.svg" alt="QR code for this page" width="104" height="104">
+        <div><b>On a computer?</b>Scan this with your phone's camera to open this page there.</div></div>
+    </div>
+  </div>
+</div></section>
+
 <section id="privacy"><div class="wrap">
   <div class="two">
     <div class="panel p1">
@@ -404,6 +457,7 @@ footer a { font-weight: 700 }
         <li><b>Vocal remover:</b> a one-time 31 MB model download, only if you use it.</li>
         <li><b>Send to phone</b> stays on your own Wi-Fi. Nothing goes through the internet.</li>
         <li><b>Updates:</b> once a day it checks GitHub for a newer version.</li>
+        <li><b>Android app:</b> the same. Your songs and tones stay on your phone.</li>
       </ul>
     </div>
     <div class="panel p2">
@@ -413,6 +467,7 @@ footer a { font-weight: 700 }
         <dt>Mac</dt><dd>Apple silicon, M1 or later</dd>
         <dt>macOS</dt><dd>13 Ventura or later</dd>
         <dt>Space</dt><dd>About 280 MB with the audio tools</dd>
+        <dt>Android</dt><dd>10 or later, about 25 MB</dd>
         <dt>Version</dt><dd class="mono" id="ver2">1.0.0</dd>
         <dt>Price</dt><dd>Free</dd>
       </dl>
@@ -427,7 +482,9 @@ footer a { font-weight: 700 }
     <details><summary>Can I make a ringtone from a YouTube video?</summary><p>Yes, paste the link and Toneshop gets the audio. Only use songs you have the right to use.</p></details>
     <details><summary>Is it really free?</summary><p>Yes. No ads, no account, no trial. It's a personal project shared as is.</p></details>
     <details><summary>Why does my Mac warn me about it?</summary><p>Apple warns about apps that aren't signed with a paid developer account. Approve it once (the steps above) and it opens normally after that.</p></details>
-    <details><summary>How do I get it onto my Android phone?</summary><p>Save it as an Android ringtone and scan the QR code with your phone, on the same Wi-Fi. Tap Download, then pick it in Settings ▸ Sound ▸ Phone ringtone.</p></details>
+    <details><summary>Is there an Android app?</summary><p>Yes, free. It makes the ringtone and sets it for you. <a href="#android">Get it here</a>.</p></details>
+    <details><summary>Why isn't it on the Play Store?</summary><p>Google doesn't allow apps that get songs from YouTube. So you download it here, and it updates itself.</p></details>
+    <details><summary>Made it on my Mac. How do I get it onto my Android phone?</summary><p>Save it as an Android ringtone and scan the QR code with your phone, on the same Wi-Fi. Tap Download, then pick it in Settings ▸ Sound ▸ Phone ringtone.</p></details>
     <details><summary>And on my iPhone?</summary><p>Plug your iPhone into your Mac. Toneshop's guide spots it and shows you where to drop the ringtone. It then appears under Settings ▸ Sounds ▸ Ringtone.</p></details>
     <details><summary>Does it work on Intel Macs or Windows?</summary><p>No. Toneshop needs a Mac with Apple silicon (M1 or later) and macOS 13 Ventura or later.</p></details>
     <details><summary>Can I download any song?</summary><p>Toneshop is a tool, a bit like a recorder: what you use it on is up to you. Only use songs you own or have permission to use, and follow each site's terms. YouTube's terms, for example, don't allow downloading except where YouTube itself offers it.</p></details>
@@ -439,20 +496,30 @@ footer a { font-weight: 700 }
 <div class="wrap">
   <div class="end">
     <h2>Make it <span>yours.</span></h2>
-    <p>Free for Macs with Apple silicon.</p>
-    <a class="btn" href="https://toneshop.pratyush-iitb.com/download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M5 21h14"/></svg>Download for Mac</a>
+    <p>Free for Macs with Apple silicon, and for Android.</p>
+    <div class="cta" style="justify-content:center">
+      <a class="btn" href="https://toneshop.pratyush-iitb.com/download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M5 21h14"/></svg>Download for Mac</a>
+      <a class="btn" href="#android">Get it for Android</a>
+    </div>
   </div>
   <footer>
     <span>© 2026 <a href="https://pratyush-iitb.com/">Pratyush</a> · Toneshop is free and provided as is</span>
-    <span><a href="credits.html">Credits</a> · <a href="https://github.com/pratyushiitbombay/toneshop/releases">All versions and release notes</a></span>
+    <span><a href="credits.html">Credits</a> · <a href="https://github.com/pratyushiitbombay/toneshop/releases">All versions and release notes</a> · <a href="https://github.com/pratyushiitbombay/toneshop-android">Android source code</a></span>
   </footer>
 </div>
 
-<div class="dock" id="dock"><img src="img/icon.png" alt="" width="30" height="30"><span><b>Toneshop</b> · free for Macs</span>
+<div class="dock" id="dock"><img src="img/icon.png" alt="" width="30" height="30"><span><b>Toneshop</b> · free for Mac and Android</span>
   <a class="btn" href="https://toneshop.pratyush-iitb.com/download">Download</a></div>
 
 <script>
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+// On an Android phone the main buttons lead to the Android app (its download + install steps)
+if (/Android/i.test(navigator.userAgent)) {
+  document.documentElement.classList.add("is-android");
+  for (const a of document.querySelectorAll('.hero .cta .btn:not(.white), header nav .btn, .dock .btn')) {
+    a.href = "#android"; a.lastChild.textContent = a.closest(".hero") ? "Get it for Android" : "Get it";
+  }
+}
 const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 
