@@ -18,6 +18,11 @@
 <meta property="og:url" content="https://toneshop.pratyush-iitb.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Toneshop", "url": "https://toneshop.pratyush-iitb.com/", "description": "Make a ringtone from any song on your Mac. Paste a link or drop a file, pick the best part, and send it to your iPhone or Android phone. Free, no account.", "image": "https://toneshop.pratyush-iitb.com/img/share.jpg", "applicationCategory": "MultimediaApplication", "operatingSystem": "macOS 13 or later (Apple silicon), Android 10 or later", "downloadUrl": "https://toneshop.pratyush-iitb.com/download", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "@id": "https://pratyush-iitb.com/#person", "name": "Pratyush Singh", "url": "https://pratyush-iitb.com/"}, "sameAs": ["https://pratyush-iitb.com/projects/toneshop/"], "applicationSubCategory": "Ringtone maker", "screenshot": ["https://toneshop.pratyush-iitb.com/img/02-waveform-editor.jpg", "https://toneshop.pratyush-iitb.com/img/03-sound-vibes.jpg", "https://toneshop.pratyush-iitb.com/img/05-vocal-remover.jpg", "https://toneshop.pratyush-iitb.com/img/10-send-to-phone.jpg"], "featureList": ["Make ringtones from a link or a song file", "Finds the best part of a song", "Nightcore, slowed + reverb, lo-fi, 8D and more", "Vocal remover (karaoke) on your Mac", "iPhone ringtone (.m4r) and Android ringtone", "Send to your phone with a QR code"]}</script>
 <meta name="color-scheme" content="light"><meta name="theme-color" content="#ffd84a">
+<script>/* Which view: #mac / #android in the link, else the visitor's last pick, else their device (Android phone, Mac), else ask. */
+(function () { var h = location.hash.slice(1), p = h === "mac" || h === "android" ? h : null, u = navigator.userAgent;
+  try { if (p) localStorage.setItem("ts-p", p); else if (h === "choose") { localStorage.removeItem("ts-p"); p = "pick"; } else p = localStorage.getItem("ts-p"); } catch (e) {}
+  if (p !== "mac" && p !== "android" && p !== "pick") p = /Android/i.test(u) ? "android" : /Macintosh/.test(u) && !(navigator.maxTouchPoints > 1) ? "mac" : "pick";
+  document.documentElement.className += " p-" + p + (/Android/i.test(u) ? " is-android" : ""); })();</script>
 <script>/* The old address (pratyush-iitb.com/toneshop) forwards here; the app's update card links to it. */
 if (location.hostname === "pratyush-iitb.com") location.replace("https://toneshop.pratyush-iitb.com" + location.pathname.replace(/^\/toneshop/, "") + location.search + location.hash);</script>
 <link rel="icon" type="image/png" href="img/icon.png">
@@ -266,16 +271,89 @@ footer a { font-weight: 700 }
 .dock img { border-radius: 8px } .dock span { font-size: 15px; white-space: nowrap }
 .dock .btn { padding: 9px 18px; font-size: 15px; background: var(--bg); color: var(--ink); box-shadow: none; border-color: var(--bg) }
 
+/* views: the <html> class p-pick / p-mac / p-android picks what shows (no script: Mac + Android both show) */
+html:not(.p-pick) .for-pick, .p-pick .for-mac, .p-pick .for-android, .p-pick .for-both, .p-mac .for-android, .p-android .for-mac { display: none !important }
+.switch { display: flex; border: var(--b); border-radius: 999px; background: var(--card); padding: 4px; gap: 4px; box-shadow: 4px 4px 0 var(--ink) }
+.switch a { padding: 7px 16px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none }
+.switch a[aria-current="page"] { background: var(--ink); color: var(--bg); font-weight: 800 }
+.tag.sky { background: var(--sky) } .tag.mint { background: var(--mint) }
+
+/* arrival: pick your device */
+.pick-hero { padding: 50px 0 20px; text-align: center }
+.pick-hero h1 { max-width: none; font-size: clamp(48px, 7vw, 96px) }
+.pick-hero .sub { font-size: 23px; font-weight: 500; margin: 28px auto 0 }
+.picks { max-width: 980px; margin: 44px auto 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; text-align: left }
+.pickcard { text-decoration: none; background: var(--card); border: 3px solid var(--ink); border-radius: 26px; box-shadow: 10px 10px 0 var(--ink); padding: 26px;
+  display: flex; flex-direction: column; gap: 18px; transform: rotate(-1deg); transition: transform .12s, box-shadow .12s }
+.pickcard + .pickcard { transform: rotate(1deg) }
+.pickcard:hover { transform: translate(-3px, -3px); box-shadow: 13px 13px 0 var(--ink) }
+.pickcard .pic { height: 190px; border: var(--b); border-radius: 18px; display: grid; place-items: center; background: var(--sky) }
+.pickcard + .pickcard .pic { background: var(--mint) }
+.pickcard .row { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.pickcard b { display: block; font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1 }
+.pickcard small { font-size: 16px; font-weight: 600; color: var(--muted) }
+.pickcard .go { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center }
+.pickcard .go svg { width: 24px; height: 24px }
+.iphone { margin-top: 40px; font-size: 15px; font-weight: 600; color: var(--muted) }
+
+/* Android view: hero with a working phone */
+.ahero { display: grid; grid-template-columns: 1fr 360px; gap: 40px; align-items: center; padding-top: 40px }
+.ahero h1 { max-width: 12ch; font-size: clamp(52px, 6.6vw, 96px) }
+.ahero .sub { max-width: 26ch }
+.facts > a.soft { background: rgba(255,255,255,.55); color: var(--ink) } .is-android .not-on-phone { display: none }
+.ademo { display: flex; flex-direction: column; align-items: center; gap: 16px }
+.ademo .cap { font-weight: 800; font-size: 16px; background: var(--card); border: var(--b); border-radius: 999px; padding: 6px 14px; box-shadow: 3px 3px 0 var(--ink) }
+.phone { width: min(340px, 100%); height: 700px; background: #111; border-radius: 48px; padding: 11px; box-shadow: 12px 12px 0 var(--pink); font-family: Roboto, system-ui, sans-serif }
+.ph { height: 100%; background: #141414; border-radius: 38px; overflow: hidden; display: flex; flex-direction: column; color: #f2f0ec; font-size: 14px; line-height: 1.3 }
+.ph button { border: 0; font: inherit; color: inherit; cursor: pointer }
+.ph-cam { height: 32px; display: grid; place-items: center } .ph-cam i { width: 12px; height: 12px; border-radius: 50%; background: #000 }
+.ph-top { padding: 4px 20px 0; display: flex; align-items: center; gap: 10px } .ph-top svg { width: 18px; flex: none }
+.ph-top b { display: block; font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis } .ph-top span { font-size: 12px; color: #a8a5a0 }
+.ph-bars { display: flex; gap: 6px; padding: 12px 20px 0 } .ph-bars i { flex: 1; height: 4px; border-radius: 2px; background: #3a3a3e } .ph-bars i.on { background: #f2a33a }
+.ph-step { padding: 14px 20px 0 } .ph-step span { font-size: 12px; color: #a8a5a0 } .ph-step b { display: block; font-size: 24px; font-weight: 700; margin-top: 2px }
+.ph-body { flex: 1; padding: 14px 20px 0; overflow: hidden }
+.ph-pane[hidden] { display: none }
+#phWave { width: 100%; height: 150px; display: block; background: #1c1c1f; border-radius: 14px; touch-action: none; cursor: grab }
+.ph-times { display: flex; justify-content: space-between; font-size: 12px; color: #a8a5a0; margin-top: 6px } .ph-times b { color: #f2a33a; font-weight: 500 }
+.ph-lens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 14px }
+.ph-lens button { padding: 9px 0; border: 1px solid #3a3a3e; background: none; border-radius: 99px; font-size: 13px }
+.ph-lens button[aria-pressed="true"] { border-color: #8c8985; background: #26262a }
+.ph-best { width: 100%; margin-top: 12px; padding: 12px; border: 1px solid #3a3a3e !important; background: #1c1c1f; border-radius: 12px; font-size: 14px; font-weight: 500 }
+.ph-vibes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px }
+.ph-vibes button { height: 58px; border-radius: 12px; color: #141414; font-size: 14px; font-weight: 700; text-align: left; padding: 0 12px; background: oklch(.84 .08 var(--h)) }
+.ph-vibes button[data-v="orig"] { background: #d6d2ca }
+.ph-vibes button[aria-pressed="true"] { outline: 3px solid #f2f0ec; outline-offset: 2px }
+.ph-hint { margin-top: 14px; font-size: 13px; color: #a8a5a0 }
+.ph-uses button { width: 100%; display: flex; justify-content: space-between; padding: 13px 14px; margin-bottom: 8px; border-radius: 12px; background: #1c1c1f;
+  border: 1px solid #2a2a2e !important; font-size: 15px; text-align: left }
+.ph-uses button[aria-pressed="true"] { background: #26262a; border-color: #8c8985 !important } .ph-uses button[aria-pressed="true"]::after { content: "✓"; color: #f2a33a }
+.ph-done { text-align: center; padding-top: 30px } .ph-done .ok { width: 76px; height: 76px; margin: 0 auto; border-radius: 50%; background: #3fa672; display: grid; place-items: center }
+.ph-done b { display: block; font-size: 20px; margin-top: 18px } .ph-done span { display: block; color: #a8a5a0; margin-top: 6px }
+.ph-done small { display: block; margin-top: 22px; color: #8c8985; font-size: 12px }
+.ph-foot { padding: 12px 16px 20px; display: flex; align-items: center; gap: 12px; border-top: 1px solid rgba(255,255,255,.08) }
+.ph-play { width: 48px; height: 48px; border-radius: 50%; background: #26262a !important; display: grid; place-items: center; flex: none } .ph-play svg { width: 18px; height: 18px }
+.ph-sum { flex: 1; min-width: 0; font-size: 13px; color: #a8a5a0 }
+.ph-next { flex: none; height: 48px; padding: 0 22px; border-radius: 24px; background: #f2a33a !important; color: #1c1305 !important; font-size: 16px !important; font-weight: 700 }
+.afeat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px }
+.afeat > div { border: var(--b); border-radius: var(--r); padding: 22px 24px; box-shadow: var(--sh); background: var(--card) }
+.afeat > div:nth-child(1) { background: var(--mint) } .afeat > div:nth-child(3) { background: var(--sky) } .afeat > div:nth-child(4) { background: var(--lilac) }
+.afeat b { font-size: 23px; font-weight: 800; letter-spacing: -.02em; display: block; margin-bottom: 4px } .afeat p { font-weight: 500 }
+.cross { margin-top: 60px; background: var(--ink); color: #fff; border-radius: 22px; padding: 22px 26px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap }
+.cross span { font-size: 19px; font-weight: 700 } .cross .btn { background: var(--bg); color: var(--ink); box-shadow: none; padding: 11px 20px; font-size: 16px }
+
 #bg { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1 }
 
 @media (max-width: 900px) {
-  header nav a:not(.btn) { display: none } .art { width: 120px; top: 120px; right: -14px } .staff { left: 0; right: 0 }
+  header nav > a:not(.btn) { display: none } .art { width: 120px; top: 120px; right: -14px } .staff { left: 0; right: 0 }
   .steps3, .tiles { grid-template-columns: 1fr } .steps3 > div, .tile { transform: none !important }
   .tab-body, .install, .two { grid-template-columns: 1fr } .tab-body { gap: 18px }
   .tabs-wrap { height: auto } .tabs-sticky { position: static }
   .credits { columns: 1 } .ui { white-space: normal } .readout { margin-left: 0; width: 100% }
   .desk { padding: 20px 16px; box-shadow: 7px 7px 0 var(--ink) } .panel { padding: 24px }
   .dock span { display: none } .end { padding: 50px 22px }
+  .picks, .afeat { grid-template-columns: 1fr } .pickcard { transform: none !important } .pickcard .pic { height: 150px }
+  .ahero { grid-template-columns: 1fr; padding-top: 24px }
+  header nav .switch a { padding: 7px 12px }
 }
 </style>
 </head>
@@ -286,11 +364,65 @@ footer a { font-weight: 700 }
 <div class="wrap" id="top">
   <header class="top">
     <a class="brand" href="#top"><img src="img/icon.png" alt="" width="36" height="36">Toneshop</a>
-    <nav><a href="#features">Features</a><a href="#install">Install</a><a href="#android">Android</a><a href="#faq">Questions</a>
-      <a class="btn" href="https://toneshop.pratyush-iitb.com/download">Download</a></nav>
+    <nav><a class="for-mac" href="#features">Features</a><a class="for-mac" href="#install">Install</a><a class="for-android" href="#how">Features</a><a class="for-android" href="#android-install">Install</a><a class="for-both" href="#faq">Questions</a>
+      <span class="switch for-both" role="group" aria-label="Device"><a href="#mac" data-p="mac">Mac</a><a href="#android" data-p="android">Android</a></span></nav>
   </header>
 
-  <div class="hero" id="hero">
+  <div class="pick-hero for-pick">
+    <h1>Make any song your <span class="hl">ringtone</span></h1>
+    <p class="sub">Free on two devices. Which one is yours?</p>
+    <div class="picks">
+      <a class="pickcard" href="#mac"><span class="pic"><svg width="210" height="140" viewBox="0 0 210 140" fill="none" aria-hidden="true"><rect x="30" y="8" width="150" height="100" rx="8" fill="#141414" stroke="#111" stroke-width="4"/><path d="M50 58v12M62 44v40M74 34v60M86 46v36M98 30v68M110 42v44M122 52v24M134 40v48M146 54v20M158 60v8" stroke="#f2a33a" stroke-width="5" stroke-linecap="round"/><path d="M8 116h194l-10 16H18z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/></svg></span>
+        <span class="row"><span><b>Mac</b><small>Edit on the big screen, send it to any phone</small></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>
+      <a class="pickcard" href="#android"><span class="pic"><svg width="110" height="160" viewBox="0 0 110 160" fill="none" aria-hidden="true"><rect x="10" y="4" width="90" height="152" rx="16" fill="#141414" stroke="#111" stroke-width="4"/><rect x="20" y="20" width="70" height="38" rx="6" fill="#26262a"/><rect x="38" y="20" width="26" height="38" rx="4" fill="#3a2c18" stroke="#f2a33a" stroke-width="3"/><path d="M26 39v4M32 33v16M44 28v26M52 31v20M60 26v30M70 33v16M78 37v8M84 39v4" stroke="#f2a33a" stroke-width="3" stroke-linecap="round"/><rect x="20" y="118" width="70" height="20" rx="10" fill="#f2a33a"/></svg></span>
+        <span class="row"><span><b>Android</b><small>Make it and set it, right on your phone</small></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>
+    </div>
+    <p class="iphone">iPhone? Use the Mac app: it makes iPhone ringtones and shows you how to add them.</p>
+  </div>
+
+  <div class="hero ahero for-android" id="android">
+    <div>
+      <span class="tag mint">Toneshop for Android</span>
+      <h1>Your ringtone, made on your phone</h1>
+      <p class="sub">Paste a link, pick the best bit, tap Save. Toneshop sets it for you.</p>
+      <div class="cta"><a class="btn" href="https://toneshop.pratyush-iitb.com/android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M5 21h14"/></svg>Download for Android</a></div>
+      <div class="facts"><span>Free</span><span>Android 10 or later</span><a class="soft not-on-phone" href="#android-install">On a computer? Scan a QR code ↓</a></div>
+    </div>
+    <div class="ademo">
+      <span class="cap">Try it: tap Next. Sound on.</span>
+      <div class="phone" id="phone" role="group" aria-label="Working demo of the Android app">
+        <div class="ph">
+          <div class="ph-cam"><i></i></div>
+          <div class="ph-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            <div style="min-width:0"><b id="phSong">Code Monkey</b><span id="phLen">Loading…</span></div></div>
+          <div class="ph-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+          <div class="ph-step"><span id="phNo">Step 1 of 3</span><b id="phTitle">Pick the part</b></div>
+          <div class="ph-body">
+            <div class="ph-pane">
+              <canvas id="phWave" aria-label="Song waveform: tap or drag to move the part"></canvas>
+              <div class="ph-times"><span id="phFrom">0:00</span><b id="phDur">30 s</b><span id="phTo">0:30</span></div>
+              <div class="ph-lens"><button data-len="5" aria-pressed="false">5 s</button><button data-len="15" aria-pressed="false">15 s</button><button data-len="30" aria-pressed="true">30 s</button><button data-len="40" aria-pressed="false">40 s</button></div>
+              <button class="ph-best" id="phBest">✦ Find the best part</button>
+            </div>
+            <div class="ph-pane" hidden><div class="ph-vibes" id="phVibes"></div><p class="ph-hint">Tap a sound to hear it. The app has 32.</p></div>
+            <div class="ph-pane" hidden><p class="ph-hint" style="margin:0 0 8px">Use it as</p><div class="ph-uses" id="phUses"></div></div>
+            <div class="ph-pane ph-done" hidden>
+              <div class="ok"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+              <b id="phDone">It's your ringtone now</b><span id="phDoneSub"></span><small>On your phone, that's all it takes.</small>
+            </div>
+          </div>
+          <div class="ph-foot">
+            <button class="ph-play" id="phPlay" aria-label="Play"><svg viewBox="0 0 24 24" id="phPlayIcon" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button>
+            <span class="ph-sum" id="phSum"></span>
+            <button class="ph-next" id="phNext">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <span id="mac"></span>
+  <div class="hero for-mac" id="hero">
     <div class="art" aria-hidden="true">
       <!-- treble clef on a staff, small notes gliding along it -->
       <div class="clef-art">
@@ -299,16 +431,17 @@ footer a { font-weight: 700 }
         <span class="clef">&#x1D11E;</span>
       </div>
     </div>
+    <span class="tag sky">Toneshop for Mac</span>
     <h1>Make any song your <span class="hl">ringtone</span></h1>
     <p class="sub">Paste a link, pick the best bit, send it to your phone. That's it.</p>
     <div class="cta">
       <a class="btn" href="https://toneshop.pratyush-iitb.com/download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M5 21h14"/></svg>Download for Mac</a>
       <a class="btn white" href="#studio">Try it here ↓</a>
     </div>
-    <div class="facts"><span>Free</span><span>macOS 13 or later</span><a href="#android">Also on Android →</a></div>
+    <div class="facts"><span>Free</span><span>macOS 13 or later</span><span>Apple silicon</span></div>
   </div>
 
-  <div class="studio" id="studio">
+  <div class="studio for-mac" id="studio">
     <div class="drop" aria-hidden="true">Drop up to 5 songs to try them</div>
     <div class="desk">
       <div class="desk-head">
@@ -348,19 +481,19 @@ footer a { font-weight: 700 }
     </div>
   </div>
 
-  <div class="steps3">
+  <div class="steps3 for-mac">
     <div><span class="t">~10 s</span><b>1 · Paste a link</b><p>YouTube, SoundCloud, Instagram, or your own file.</p></div>
     <div><span class="t">~20 s</span><b>2 · Pick the part</b><p>Best part finds the chorus for you.</p></div>
     <div><span class="t">~5 s</span><b>3 · Send it</b><p>Scan the QR code, or plug in your iPhone.</p></div>
   </div>
 </div>
 
-<div class="marquee" aria-hidden="true"><div>
+<div class="marquee for-mac" aria-hidden="true"><div>
   <span>Nightcore</span><span>✦</span><span>Slowed + reverb</span><span>✦</span><span>Lo-fi</span><span>✦</span><span>8D</span><span>✦</span><span>Bass boost</span><span>✦</span><span>Karaoke</span><span>✦</span><span>Concert hall</span><span>✦</span><span>Vaporwave</span><span>✦</span>
   <span>Nightcore</span><span>✦</span><span>Slowed + reverb</span><span>✦</span><span>Lo-fi</span><span>✦</span><span>8D</span><span>✦</span><span>Bass boost</span><span>✦</span><span>Karaoke</span><span>✦</span><span>Concert hall</span><span>✦</span><span>Vaporwave</span><span>✦</span>
 </div></div>
 
-<section id="features"><div class="wrap">
+<section id="features" class="for-mac"><div class="wrap">
   <div class="sec-head"><span class="tag">Inside the app</span><h2>It does the fun stuff.</h2></div>
   <div class="tabs-wrap">
     <div class="tabs-sticky">
@@ -382,7 +515,7 @@ footer a { font-weight: 700 }
   </div>
 </div></section>
 
-<section id="install"><div class="wrap">
+<section id="install" class="for-mac"><div class="wrap">
   <div class="sec-head">
     <span class="tag">Install</span>
     <h2>Opening it the first time</h2>
@@ -408,13 +541,24 @@ footer a { font-weight: 700 }
       <p class="dialog-cap">☝️ What you'll see in step 2</p>
     </div>
   </div>
+  <div class="cross"><span>Rather make it on your phone? There's an Android app too.</span><a class="btn" href="#android">See Android</a></div>
 </div></section>
 
-<section id="android"><div class="wrap">
+<section id="how" class="for-android"><div class="wrap">
+  <div class="sec-head"><span class="tag">What it does</span><h2>All of it, on your phone.</h2></div>
+  <div class="afeat">
+    <div><b>Any song</b><p>YouTube, SoundCloud, Spotify, Apple Music, or a song on your phone.</p></div>
+    <div><b>Best part, found</b><p>It finds the chorus. Nudge the box if you like.</p></div>
+    <div><b>32 sounds</b><p>Lo-fi, nightcore, slowed + reverb, 8D and more.</p></div>
+    <div><b>Set in one tap</b><p>Ringtone, alert, alarm or one contact. No settings hunt.</p></div>
+  </div>
+</div></section>
+
+<section id="android-install" class="for-android"><div class="wrap">
   <div class="sec-head">
-    <span class="tag">Android</span>
-    <h2>Now on your phone too</h2>
-    <p>Make a ringtone and set it, right on Android. No Mac needed.</p>
+    <span class="tag">Install</span>
+    <h2>Install in a minute</h2>
+    <p>It's not from the Play Store, so Android asks you once.</p>
   </div>
   <div class="install">
     <div>
@@ -442,51 +586,58 @@ footer a { font-weight: 700 }
         <div><b>On a computer?</b>Scan this with your phone's camera to open this page there.</div></div>
     </div>
   </div>
+  <div class="cross"><span>Got a Mac? The Mac app adds a big editor and a vocal remover.</span><a class="btn" href="#mac">See Mac</a></div>
 </div></section>
 
-<section id="privacy"><div class="wrap">
+<section id="privacy" class="for-both"><div class="wrap">
   <div class="two">
     <div class="panel p1">
       <span class="tag">Privacy</span>
-      <h2>Your songs stay on your Mac.</h2>
+      <h2 class="for-mac">Your songs stay on your Mac.</h2><h2 class="for-android">Your songs stay on your phone.</h2>
       <ul class="plain">
-        <li>No accounts, analytics or tracking. Edits and the vocal remover run on your Mac.</li>
+        <li class="for-mac">No accounts, analytics or tracking. Edits and the vocal remover run on your Mac.</li><li class="for-android">No accounts, analytics or tracking. Everything runs on your phone.</li>
         <li>This website counts visits and downloads: no cookies, just daily totals.</li>
         <li><b>Links you paste</b> are opened from that site to get the audio.</li>
-        <li><b>First launch:</b> the audio tools come from their official sources.</li>
-        <li><b>Vocal remover:</b> a one-time 31 MB model download, only if you use it.</li>
-        <li><b>Send to phone</b> stays on your own Wi-Fi. Nothing goes through the internet.</li>
+        <li class="for-mac"><b>First launch:</b> the audio tools come from their official sources.</li>
+        <li class="for-mac"><b>Vocal remover:</b> a one-time 31 MB model download, only if you use it.</li>
+        <li class="for-mac"><b>Send to phone</b> stays on your own Wi-Fi. Nothing goes through the internet.</li>
         <li><b>Updates:</b> once a day it checks GitHub for a newer version.</li>
-        <li><b>Android app:</b> the same. Your songs and tones stay on your phone.</li>
+        <li class="for-android"><b>Contacts</b> are only used if you set a ringtone for one person.</li>
+        <li class="for-mac"><b>Android app:</b> the same. Your songs and tones stay on your phone.</li>
       </ul>
     </div>
     <div class="panel p2">
       <span class="tag">Requirements</span>
       <h2>What you need</h2>
       <dl class="req">
-        <dt>Mac</dt><dd>Apple silicon, M1 or later</dd>
-        <dt>macOS</dt><dd>13 Ventura or later</dd>
-        <dt>Space</dt><dd>About 280 MB with the audio tools</dd>
-        <dt>Android</dt><dd>10 or later, about 25 MB</dd>
-        <dt>Version</dt><dd class="mono" id="ver2">1.0.0</dd>
+        <dt class="for-mac">Mac</dt><dd class="for-mac">Apple silicon, M1 or later</dd>
+        <dt class="for-mac">macOS</dt><dd class="for-mac">13 Ventura or later</dd>
+        <dt class="for-mac">Space</dt><dd class="for-mac">About 280 MB with the audio tools</dd>
+        <dt class="for-mac">Version</dt><dd class="mono for-mac" id="ver2">1.2.3</dd>
+        <dt class="for-android">Android</dt><dd class="for-android">10 or later</dd>
+        <dt class="for-android">Space</dt><dd class="for-android">About 25 MB</dd>
+        <dt class="for-android">Version</dt><dd class="mono for-android" id="verA">1.4</dd>
         <dt>Price</dt><dd>Free</dd>
       </dl>
     </div>
   </div>
 </div></section>
 
-<section id="faq"><div class="wrap">
+<section id="faq" class="for-both"><div class="wrap">
   <div class="sec-head"><span class="tag">Questions</span><h2>Good to know</h2></div>
   <div class="faq">
-    <details open><summary>How do I make a ringtone on my Mac?</summary><p>Open Toneshop, paste a link or drop in a song, pick the part and press Save. It takes about a minute.</p></details>
+    <details open class="for-android"><summary>How do I make a ringtone on my phone?</summary><p>Open Toneshop, paste a link or pick a song on your phone, choose the part and tap Save. It's set right away.</p></details>
+    <details open class="for-mac"><summary>How do I make a ringtone on my Mac?</summary><p>Open Toneshop, paste a link or drop in a song, pick the part and press Save. It takes about a minute.</p></details>
     <details><summary>Can I make a ringtone from a YouTube video?</summary><p>Yes, paste the link and Toneshop gets the audio. Only use songs you have the right to use.</p></details>
     <details><summary>Is it really free?</summary><p>Yes. No ads, no account, no trial. It's a personal project shared as is.</p></details>
-    <details><summary>Why does my Mac warn me about it?</summary><p>Apple warns about apps that aren't signed with a paid developer account. Approve it once (the steps above) and it opens normally after that.</p></details>
-    <details><summary>Is there an Android app?</summary><p>Yes, free. It makes the ringtone and sets it for you. <a href="#android">Get it here</a>.</p></details>
-    <details><summary>Why isn't it on the Play Store?</summary><p>Google doesn't allow apps that get songs from YouTube. So you download it here, and it updates itself.</p></details>
-    <details><summary>Made it on my Mac. How do I get it onto my Android phone?</summary><p>Save it as an Android ringtone and scan the QR code with your phone, on the same Wi-Fi. Tap Download, then pick it in Settings ▸ Sound ▸ Phone ringtone.</p></details>
-    <details><summary>And on my iPhone?</summary><p>Plug your iPhone into your Mac. Toneshop's guide spots it and shows you where to drop the ringtone. It then appears under Settings ▸ Sounds ▸ Ringtone.</p></details>
-    <details><summary>Does it work on Intel Macs or Windows?</summary><p>No. Toneshop needs a Mac with Apple silicon (M1 or later) and macOS 13 Ventura or later.</p></details>
+    <details class="for-mac"><summary>Why does my Mac warn me about it?</summary><p>Apple warns about apps that aren't signed with a paid developer account. Approve it once (the steps above) and it opens normally after that.</p></details>
+    <details class="for-mac"><summary>Is there an Android app?</summary><p>Yes, free. It makes the ringtone and sets it for you. <a href="#android">See the Android app</a>.</p></details>
+    <details class="for-android"><summary>Is there a Mac app?</summary><p>Yes, free. It adds a big editor and a vocal remover, and makes iPhone ringtones too. <a href="#mac">See the Mac app</a>.</p></details>
+    <details class="for-android"><summary>Can I set a ringtone for one person?</summary><p>Yes. When you save, pick A contact, then choose who.</p></details>
+    <details class="for-android"><summary>Why isn't it on the Play Store?</summary><p>Google doesn't allow apps that get songs from YouTube. So you download it here, and it updates itself.</p></details>
+    <details class="for-mac"><summary>Made it on my Mac. How do I get it onto my Android phone?</summary><p>Save it as an Android ringtone and scan the QR code with your phone, on the same Wi-Fi. Tap Download, then pick it in Settings ▸ Sound ▸ Phone ringtone.</p></details>
+    <details class="for-mac"><summary>And on my iPhone?</summary><p>Plug your iPhone into your Mac. Toneshop's guide spots it and shows you where to drop the ringtone. It then appears under Settings ▸ Sounds ▸ Ringtone.</p></details>
+    <details class="for-mac"><summary>Does it work on Intel Macs or Windows?</summary><p>No. Toneshop needs a Mac with Apple silicon (M1 or later) and macOS 13 Ventura or later.</p></details>
     <details><summary>Can I download any song?</summary><p>Toneshop is a tool, a bit like a recorder: what you use it on is up to you. Only use songs you own or have permission to use, and follow each site's terms. YouTube's terms, for example, don't allow downloading except where YouTube itself offers it.</p></details>
     <details><summary>How do updates work?</summary><p>Toneshop tells you when a new version is out, and updates itself with one click. Your songs and ringtones stay where they are.</p></details>
   </div>
@@ -494,12 +645,12 @@ footer a { font-weight: 700 }
 
 
 <div class="wrap">
-  <div class="end">
+  <div class="end for-both">
     <h2>Make it <span>yours.</span></h2>
-    <p>Free for Macs with Apple silicon, and for Android.</p>
+    <p class="for-mac">Free for Macs with Apple silicon.</p><p class="for-android">Free for Android 10 or later.</p>
     <div class="cta" style="justify-content:center">
-      <a class="btn" href="https://toneshop.pratyush-iitb.com/download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M5 21h14"/></svg>Download for Mac</a>
-      <a class="btn" href="#android">Get it for Android</a>
+      <a class="btn for-mac" href="https://toneshop.pratyush-iitb.com/download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M5 21h14"/></svg>Download for Mac</a>
+      <a class="btn for-android" href="https://toneshop.pratyush-iitb.com/android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M5 21h14"/></svg>Download for Android</a>
     </div>
   </div>
   <footer>
@@ -508,18 +659,11 @@ footer a { font-weight: 700 }
   </footer>
 </div>
 
-<div class="dock" id="dock"><img src="img/icon.png" alt="" width="30" height="30"><span><b>Toneshop</b> · free for Mac and Android</span>
-  <a class="btn" href="https://toneshop.pratyush-iitb.com/download">Download</a></div>
+<div class="dock" id="dock"><img src="img/icon.png" alt="" width="30" height="30"><span class="for-mac"><b>Toneshop</b> · free for Mac</span><span class="for-android"><b>Toneshop</b> · free for Android</span>
+  <a class="btn for-mac" href="https://toneshop.pratyush-iitb.com/download">Download</a><a class="btn for-android" href="https://toneshop.pratyush-iitb.com/android">Download</a></div>
 
 <script>
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
-// On an Android phone the main buttons lead to the Android app (its download + install steps)
-if (/Android/i.test(navigator.userAgent)) {
-  document.documentElement.classList.add("is-android");
-  for (const a of document.querySelectorAll('.hero .cta .btn:not(.white), header nav .btn, .dock .btn')) {
-    a.href = "#android"; a.lastChild.textContent = a.closest(".hero") ? "Get it for Android" : "Get it";
-  }
-}
 const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 
@@ -548,12 +692,12 @@ function computePeaks() {
   const n = 5; $("#ticks").innerHTML = Array.from({ length: n }, (_, i) => `<span>${fmt((S.dur * i) / (n - 1))}</span>`).join("");
 }
 // ✨ Best part: the loudest 30 s window (the chorus, in most songs), the same idea as the app's.
-function bestPart(animate = true) {
+function bestPart(animate = true, want = 30) {
   if (!S.buf) return;
   const ch = S.buf.getChannelData(0), sr = S.buf.sampleRate, hop = Math.floor(sr / 2), n = Math.floor(ch.length / hop);
   const e = new Float32Array(n);
   for (let i = 0; i < n; i++) { let s = 0; for (let j = i * hop, k = j + hop; j < k; j += 16) s += ch[j] * ch[j]; e[i] = s; }
-  const L = Math.min(60, n), len = Math.min(30, S.dur);
+  const L = Math.min(Math.round(want * 2), n), len = Math.min(want, S.dur);
   let sum = 0, best = 0, at = 0;
   for (let i = 0; i < n; i++) { sum += e[i]; if (i >= L) sum -= e[i - L]; if (i >= L - 1 && sum > best) { best = sum; at = i - L + 1; } }
   const a = Math.min(at / 2, S.dur - len), b = a + len;
@@ -617,7 +761,10 @@ function start() {
 function stopNodes() { for (const n of S.nodes) { try { n.stop && n.stop(); } catch (_) {} try { n.disconnect(); } catch (_) {} } S.nodes = []; S.src = null; }
 function stopAll() { stopNodes(); S.playing = false; setPlayIcon(); draw(); }
 function restartIfPlaying() { if (S.playing) start(); }
-function setPlayIcon() { $("#playIcon").innerHTML = S.playing ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/>' : '<path d="M7 4.5v15l13-7.5z" fill="currentColor"/>'; }
+function setPlayIcon() {
+  const ic = S.playing ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/>' : '<path d="M7 4.5v15l13-7.5z" fill="currentColor"/>';
+  $("#playIcon").innerHTML = ic; $("#phPlayIcon").innerHTML = ic; $("#phPlay").setAttribute("aria-label", S.playing ? "Pause" : "Play");
+}
 function pos() { const len = S.b - S.a; return S.a + (((ctx().currentTime - S.t0) * S.rate) % len); }
 function tick() {
   if (!S.playing) return;
@@ -627,6 +774,7 @@ function tick() {
 // waveform drawing + dragging
 const cv = $("#wave");
 function draw() {
+  phDraw();
   const w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
   const dpr = devicePixelRatio || 1; if (cv.width !== w * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
   const x = cv.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
@@ -673,7 +821,7 @@ function hideHint() { if (!S.hintGone) { S.hintGone = true; $("#hint").style.opa
 $("#play").onclick = () => { hideHint(); S.playing ? stopAll() : start(); };
 $("#best").onclick = () => { hideHint(); bestPart(true); if (!S.playing) setTimeout(start, 520); };
 $$("#vibes .chip").forEach((b) => b.onclick = () => {
-  $$("#vibes .chip").forEach((x) => x.setAttribute("aria-pressed", x === b)); S.vibe = b.dataset.v;
+  S.vibe = b.dataset.v; syncVibes();
   start();
 });
 // Songs: the demos plus up to 5 of the visitor's own files (decoded here, never uploaded).
@@ -727,6 +875,88 @@ studio.addEventListener("dragleave", () => { if (--dragDepth <= 0) { dragDepth =
 studio.addEventListener("drop", (e) => { e.preventDefault(); dragDepth = 0; studio.classList.remove("dropping"); addOwn(e.dataTransfer.files); });
 
 
+// ---------------- Android view: a working copy of the app's three steps, playing through the same player as "Try it here"
+function syncVibes() { $$("#vibes .chip").forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === S.vibe)); $$("#phVibes button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === S.vibe)); }
+const PHV = [["orig", "Plain song", 0], ["lofi", "Lo-fi", 40], ["nightcore", "Nightcore", 300], ["slowed", "Slowed + reverb", 250], ["8d", "8D", 170], ["hall", "Concert hall", 340], ["bass", "Bass boosted", 75]];
+const PHU = ["Ringtone", "Notification", "Alarm", "A contact"];
+var PH = { step: 0, use: "Ringtone", len: 30 };
+const vibeName = () => (PHV.find((v) => v[0] === S.vibe) || PHV[0])[1];
+$("#phVibes").innerHTML = PHV.map(([v, n, h]) => `<button data-v="${v}" style="--h:${h}" aria-pressed="${v === S.vibe}">${n}</button>`).join("");
+$("#phUses").innerHTML = PHU.map((u) => `<button data-u="${u}" aria-pressed="${u === PH.use}">${u}</button>`).join("");
+const phEnsure = async () => { if (!S.buf) await loadDemo(); return !!S.buf; };
+function phSum() {
+  return [`${Math.round(S.b - S.a)} s from ${fmt(S.a)}`, vibeName(), `${vibeName()} · ${PH.use}`, "Try it again"][PH.step];
+}
+function phStep(n) {
+  PH.step = n;
+  $$(".ph-pane").forEach((p, i) => p.hidden = i !== n);
+  $$(".ph-bars i").forEach((b, i) => b.classList.toggle("on", i <= Math.min(n, 2)));
+  $("#phNo").textContent = n < 3 ? `Step ${n + 1} of 3` : "Saved";
+  $("#phTitle").textContent = ["Pick the part", "Shape the sound", "Save it", "Done"][n];
+  $("#phNext").textContent = ["Next", "Next", "Save", "Again"][n];
+  if (n === 3) {
+    $("#phDone").textContent = { Ringtone: "It's your ringtone now", Notification: "It's your alert sound now", Alarm: "It's your alarm now", "A contact": "It rings for that contact now" }[PH.use];
+    $("#phDoneSub").textContent = `${S.song} · ${vibeName()}`;
+  }
+  draw();
+}
+var pcv = $("#phWave");
+function phDraw() {
+  if (!PH || !pcv) return;
+  $("#phSong").textContent = S.song; $("#phLen").textContent = S.buf ? fmt(S.dur) : "Loading…";
+  $("#phFrom").textContent = fmt(S.a); $("#phTo").textContent = fmt(S.b); $("#phDur").textContent = `${Math.round(S.b - S.a)} s`;
+  $("#phSum").textContent = phSum();
+  const w = pcv.clientWidth, h = pcv.clientHeight; if (!w) return;
+  const dpr = devicePixelRatio || 1; if (pcv.width !== Math.round(w * dpr)) { pcv.width = Math.round(w * dpr); pcv.height = Math.round(h * dpr); }
+  const x = pcv.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
+  const pad = 10, iw = w - pad * 2, bars = Math.floor(iw / 5), A = S.a / S.dur, B = S.b / S.dur;
+  for (let i = 0; i < bars; i++) {
+    const t = (i + .5) / bars;
+    const v = S.peaks ? Math.max(.05, S.peaks[Math.floor(t * S.peaks.length)]) : .12 + .1 * Math.abs(Math.sin(i * .37) * Math.sin(i * .11));
+    const bh = v * (h - 40);
+    x.fillStyle = t >= A && t <= B ? "#f2c27a" : "#5f594f";
+    x.beginPath(); x.roundRect ? x.roundRect(pad + i * 5, (h - bh) / 2, 3, bh, 1.5) : x.rect(pad + i * 5, (h - bh) / 2, 3, bh); x.fill();
+  }
+  const bx0 = pad + A * iw, bw = (B - A) * iw;
+  x.fillStyle = "rgba(242,163,58,.12)"; x.strokeStyle = "#f2a33a"; x.lineWidth = 2.5;
+  x.beginPath(); x.roundRect ? x.roundRect(bx0, 8, bw, h - 16, 10) : x.rect(bx0, 8, bw, h - 16); x.fill(); x.stroke();
+  if (S.playing) { x.fillStyle = "#f2f0ec"; x.fillRect(pad + pos() / S.dur * iw - 1, 8, 2, h - 16); }
+}
+let phDrag = null;
+const phT = (e) => { const r = pcv.getBoundingClientRect(); return Math.max(0, Math.min(S.dur, (e.clientX - r.left - 10) / (r.width - 20) * S.dur)); };
+const phMove = (t) => { const len = S.b - S.a; S.a = Math.max(0, Math.min(S.dur - len, t)); S.b = S.a + len; updReadout(); draw(); };
+pcv.addEventListener("pointerdown", (e) => {
+  if (!S.buf) return; pcv.setPointerCapture(e.pointerId);
+  const t = phT(e); phDrag = { off: t > S.a && t < S.b ? t - S.a : (S.b - S.a) / 2 }; phMove(t - phDrag.off);
+});
+pcv.addEventListener("pointermove", (e) => { if (phDrag) phMove(phT(e) - phDrag.off); });
+pcv.addEventListener("pointerup", () => { if (phDrag) { phDrag = null; restartIfPlaying(); } });
+$$(".ph-lens button").forEach((b) => b.onclick = async () => {
+  if (!await phEnsure()) return;
+  $$(".ph-lens button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  const len = Math.min(+b.dataset.len, S.dur); PH.len = len;
+  S.a = Math.max(0, Math.min(S.a, S.dur - len)); S.b = S.a + len; updReadout(); draw(); restartIfPlaying();
+});
+$("#phBest").onclick = async () => { if (!await phEnsure()) return; bestPart(true, PH.len); if (!S.playing) setTimeout(start, 520); };
+$("#phPlay").onclick = async () => { if (!await phEnsure()) return; S.playing ? stopAll() : start(); };
+$("#phVibes").onclick = async (e) => { const b = e.target.closest("button"); if (!b || !await phEnsure()) return; S.vibe = b.dataset.v; syncVibes(); start(); draw(); };
+$("#phUses").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; PH.use = b.dataset.u; $$("#phUses button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); };
+$("#phNext").onclick = () => phStep((PH.step + 1) % 4);
+
+// ---------------- which device: Mac or Android (the first choice is made in <head>, before the page shows)
+function setView(p) {
+  const h = document.documentElement; h.classList.remove("p-mac", "p-android", "p-pick"); h.classList.add("p-" + p);
+  $$(".switch a").forEach((a) => a.setAttribute("aria-current", a.dataset.p === p ? "page" : "false"));
+  if (S.playing) stopAll();
+  requestAnimationFrame(() => { draw(); onTourScroll(); dockCheck(); });
+}
+addEventListener("hashchange", () => {
+  const p = location.hash.slice(1); if (p !== "mac" && p !== "android") return;
+  try { localStorage.setItem("ts-p", p); } catch (_) {}
+  setView(p); scrollTo(0, 0);
+});
+$$(".switch a").forEach((a) => a.setAttribute("aria-current", document.documentElement.classList.contains("p-" + a.dataset.p) ? "page" : "false"));
+
 // ---------------- tour: scrolling moves through the tabs
 const TOUR = [
   ["Add a song", "12-copied-link", "Start with any song", "Paste a link, type a song name, or drop a file. Copied a link? One click."],
@@ -771,7 +1001,8 @@ addEventListener("scroll", onTourScroll, { passive: true }); addEventListener("r
 showTab(0);
 
 // ---------------- download bar once the top is out of view
-const dockCheck = () => $("#dock").classList.toggle("show", $("#hero").getBoundingClientRect().bottom < 0);
+const view = () => ["mac", "android"].find((p) => document.documentElement.classList.contains("p-" + p)) || "pick";
+const dockCheck = () => { const h = view() === "android" ? $("#android") : $("#hero"); $("#dock").classList.toggle("show", view() !== "pick" && h.getBoundingClientRect().bottom < 0); };
 addEventListener("scroll", dockCheck, { passive: true }); dockCheck();
 
 // ---------------- living background: soft pop shapes (rings, squiggles, sparkles, dots) drifting up; livelier while the player plays
@@ -814,16 +1045,22 @@ matchMedia("(prefers-color-scheme: light)").addEventListener("change", draw);
 new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 requestAnimationFrame(draw); onTourScroll();
 // The demo song (2.6 MB) loads only when the player comes near the screen, so the page itself opens fast.
-let demoLoaded = false;
-const loadDemo = () => { if (demoLoaded) return; demoLoaded = true; loadSong("audio/code-monkey.mp3", "Code Monkey"); };
-if ("IntersectionObserver" in window) new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); loadDemo(); } }, { rootMargin: "300px" }).observe($("#studio"));
+let demoLoad = null;
+const loadDemo = () => demoLoad || (demoLoad = loadSong("audio/code-monkey.mp3", "Code Monkey"));
+if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); loadDemo(); } }, { rootMargin: "300px" }); io.observe($("#studio")); io.observe($("#phone")); }
 else loadDemo();
 $("#studio").addEventListener("pointerdown", loadDemo, { once: true });
+$("#phone").addEventListener("pointerdown", loadDemo, { once: true });
 // Newest version number from GitHub (the page still reads right if this can't load).
 fetch("https://api.github.com/repos/pratyushiitbombay/toneshop/releases/latest")
   .then((r) => (r.ok ? r.json() : null)).then((j) => {
     const v = j && j.tag_name && j.tag_name.replace(/^v/i, "");
     if (v) $("#ver2").textContent = v;
+  }).catch(() => {});
+fetch("https://api.github.com/repos/pratyushiitbombay/toneshop-android/releases/latest")
+  .then((r) => (r.ok ? r.json() : null)).then((j) => {
+    const v = j && j.tag_name && j.tag_name.replace(/^v/i, "");
+    if (v) $("#verA").textContent = v;
   }).catch(() => {});
 </script>
 </body>
