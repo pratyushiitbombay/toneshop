@@ -1019,7 +1019,7 @@ const INK = "17,17,17", PINK = "255,79,139", MINT = "40,170,130", WHITE = "255,2
 const SHAPES = Array.from({ length: innerWidth < 700 ? 14 : 26 }, () => ({ x: rn(), y: rn(), k: Math.floor(rn() * 4), s: 14 + rn() * 26, v: .004 + rn() * .008,
   ph: rn() * 6.28, r: rn() * 6.28, c: [INK, PINK, WHITE, MINT][Math.floor(rn() * 4)] }));
 const rgba = (c, a) => `rgba(${c},${Math.max(0, Math.min(1, a))})`;
-// ---------------- Treble and the icon: on the song's beats while it plays; otherwise Treble nods along slowly and the icon rests
+// ---------------- Treble and the icon: on the song's beats while it plays (the sound's own dance); otherwise Treble nods along slowly (plain groove) and the icon rests
 // (it also bounces for the first 4 seconds and while you point at it).
 const DANCE = { nightcore: "hyper", slowed: "sway", lofi: "chill", "8d": "spin", hall: "sing", bass: "bang" };   // sound → dance
 const CATS = { mac: $("#treble"), android: $("#trebleA") };
@@ -1029,7 +1029,7 @@ function moveTreble(now) {
   const t = now / 1000, calm = still.matches, song = S.playing ? Treble.beatAt(S.beats, pos()) ?? t * 1.9 : null, b = song ?? t * 1.6;
   const box = CATS[view()], r = box && box.getBoundingClientRect();
   if (r && r.bottom > 0 && r.top < innerHeight) {
-    const cheering = cheerAt && now - cheerAt < 6000 && !S.playing, act = cheering ? "cheer" : DANCE[S.vibe] || "groove", bpm = song != null && S.beats && S.beats.length > 8 ? 60 * (S.beats.length - 1) / (S.beats[S.beats.length - 1] - S.beats[0]) * S.rate : 0;
+    const cheering = cheerAt && now - cheerAt < 6000 && !S.playing, act = cheering ? "cheer" : S.playing && DANCE[S.vibe] || "groove", bpm = song != null && S.beats && S.beats.length > 8 ? 60 * (S.beats.length - 1) / (S.beats[S.beats.length - 1] - S.beats[0]) * S.rate : 0;
     if (Treble.cat(box.children[1], `img/treble-${act}.webp`, act, calm ? null : cheering ? (now - cheerAt) / 1000 : Treble.danceBeat(act, b, bpm))) box.classList.add("on");
   }
   const lv = Treble.levels(!calm && (song != null || point || t < 4) ? b : null), key = lv.join();
